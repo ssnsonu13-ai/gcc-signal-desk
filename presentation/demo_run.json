@@ -1,0 +1,8 @@
+{
+  "matching_accounts": 3,
+  "evidence_count": 4,
+  "polling_label": "Auto-sync every 5 seconds",
+  "question": "Which Bengaluru GCCs in banking, financial services and insurance have evidence of hiring data engineers in the past 30 days?",
+  "result_detail": "3 matched companies and 4 dated observations. 1 undated row was excluded. Aster Meridian Bank's fictional listing shows a Data engineer signal dated 27 November 2026. The demo as-of date is 3 December 2026.",
+  "refresh_detail": "After an atomic fixture addition, the existing browser view changed to 4 accounts and 5 dated records in 5.34 seconds, without reload. The configured polling interval was 5 seconds. A malformed refresh showed stale status in 4.81 seconds while retaining the last results. Reset restored the baseline without reloading. Only fictional data was used."
+}

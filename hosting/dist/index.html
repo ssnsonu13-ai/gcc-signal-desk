@@ -1,0 +1,1055 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="description" content="An evidence-backed workspace for India GCC account research.">
+  <title>GCC Signal Desk · Account research</title>
+  <style>
+:root {
+  --page:#f3f6fb;
+  --white:#fff;
+  --ink:#152441;
+  --muted:#56657e;
+  --line:#dce4ef;
+  --blue:#2954cf;
+  --deep:#13274f;
+  --focus:#3566ee;
+  font-family:Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color:var(--ink);
+  background:var(--page);
+  font-synthesis:none;
+  text-rendering:optimizeLegibility;
+  -webkit-font-smoothing:antialiased;
+}
+* {box-sizing:border-box}
+[hidden] {display:none !important}
+body {margin:0}
+button, input, select {font:inherit}
+button {cursor:pointer}
+button:disabled {cursor:wait;opacity:.7}
+a {color:var(--blue)}
+:focus-visible {outline:3px solid var(--focus);outline-offset:3px}
+p, h1, h2, h3, dl {margin:0}
+.line-icon {display:inline-block;width:12px;height:12px;vertical-align:-2px;flex:0 0 auto}
+.sr-only {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.topbar {background:var(--white);border-bottom:1px solid var(--line)}
+.topbar-inner,.page {width:min(100% - 80px, 1320px);margin-inline:auto}
+.topbar-inner {min-height:60px;display:flex;align-items:center;justify-content:space-between;gap:15px}
+.brand {display:flex;align-items:center;gap:11px;white-space:nowrap}
+.brand-icon {width:35px;height:35px;border-radius:10px;background:var(--deep);color:#bad0ff}
+.brand-icon svg {width:100%;height:100%}
+.brand-name {font-size:17px;letter-spacing:-.025em;font-weight:520;color:#223354}
+.brand-name strong {font-weight:780}
+.header-divider {height:19px;border-right:1px solid var(--line);margin-inline:6px 3px}
+.header-caption {font-size:10px;font-weight:760;letter-spacing:.11em;color:#5d6d88}
+.mode-badge {display:inline-flex;align-items:center;gap:7px;border:1px solid #dbe4f3;background:#f0f4fc;color:#2f4b7f;border-radius:7px;padding:6px 9px;white-space:nowrap;font-weight:760;font-size:10.5px;letter-spacing:.075em;text-transform:uppercase}
+.mode-badge[data-mode="demo"] {border-color:#eedbb4;background:#fbf2df;color:#785317}
+.mode-badge[data-mode="connected"] {border-color:#cce8df;background:#eaf7f2;color:#17604d}
+.mode-dot,.health-dot {width:6px;height:6px;border-radius:50%;background:currentColor;flex:0 0 auto}
+.page {padding-top:24px}
+.intro {display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:19px}
+.eyebrow {display:flex;align-items:center;gap:7px;font-size:10.5px;font-weight:780;letter-spacing:.145em;color:#395895;margin-bottom:9px}
+.eyebrow-line {display:inline-block;width:17px;height:2px;background:#4771e1;border-radius:2px}
+h1 {font-size:clamp(29px,3.2vw,44px);letter-spacing:-.052em;line-height:1.065;font-weight:790}
+.intro-copy {margin-top:7px;color:var(--muted);font-size:14px}
+.intro-context {font-size:10px;font-weight:780;color:#52637d;letter-spacing:.08em;display:flex;align-items:center;gap:7px;white-space:nowrap;padding-bottom:5px}
+.intro-context span {font-variant-numeric:tabular-nums;font-weight:800;color:#3158bf}
+.intro-context .line-icon {color:#6e81a4;margin:0 1px}
+.ask-panel {position:relative;padding:12px 15px 10px;border-radius:14px;background:linear-gradient(105deg,#13264d 0%,#192f60 66%,#23417d 100%);color:white;box-shadow:0 5px 14px #16316c16}
+.ask-top {display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.ask-icon {display:grid;place-items:center;width:28px;height:28px;border-radius:7px;background:#ffffff12;color:#c9d9ff}
+.ask-top h2 {font-size:15px;letter-spacing:-.012em}
+.example-btn {margin-left:auto;border:0;background:transparent;color:#dde7ff;padding:4px 2px;font-size:12px;font-weight:660;text-decoration:underline;text-underline-offset:3px;text-decoration-color:#9bb6ff9e}
+.example-btn .line-icon {margin-right:3px}
+.example-btn:hover {color:#fff}
+#ask-form {display:flex;align-items:stretch;gap:8px}
+#question {width:100%;min-width:0;padding:10px 12px;min-height:39px;border:1px solid #cbd9f078;border-radius:8px;background:white;color:#17294f;font-size:13.5px}
+#question::placeholder {color:#66738a}
+#ask-submit {border:1px solid #90adff;border-radius:8px;background:#aac0ff;color:#132653;padding:0 13px;letter-spacing:-.006em;font-size:13px;font-weight:770;white-space:nowrap}
+#ask-submit:hover {background:#bed0ff}
+#ask-submit .line-icon {margin-left:4px}
+.ask-panel :focus-visible {outline-color:#dbe6ff}
+.interpretation {margin-top:7px;min-height:16px;font-size:12px;line-height:1.35;color:#d8e4ff}
+.interpretation strong {color:#fff;font-weight:720}
+.interpretation[data-status="clarify"] {color:#ffe3a6}
+.filterbar {display:flex;align-items:center;gap:15px;min-height:66px}
+.filter-title {font-size:13px;font-weight:760;display:flex;align-items:center;gap:6px;white-space:nowrap}
+.filter-title svg {color:#486087}
+.filter-fields {display:grid;grid-template-columns:1fr 1.65fr 1.15fr .89fr;gap:9px;flex:1;min-width:0}
+.field {position:relative;display:flex;align-items:center;gap:6px;min-width:0;min-height:37px;padding-left:9px;border:1px solid #d6e0ef;border-radius:7px;background:var(--white);color:#51617b;font-size:11.5px;font-weight:660;white-space:nowrap}
+.field:focus-within {box-shadow:0 0 0 2px #4971e349}
+.field select {border:0;background:transparent;width:100%;min-width:0;min-height:35px;outline-offset:-2px;padding:3px 6px 3px 0;color:#243758;border-radius:7px;font-size:12px;font-weight:700;text-overflow:ellipsis}
+.plain-btn {border:0;background:transparent;color:#3559ad;min-height:32px;padding:3px 0;font-size:11.5px;font-weight:760;white-space:nowrap}
+.plain-btn:hover {text-decoration:underline;text-underline-offset:3px}
+.plain-btn:disabled {cursor:default}
+.request-alert {margin-bottom:10px;padding:9px 12px;border:1px solid #f0d0a6;border-radius:8px;background:#fff6e6;color:#70491a;font-size:13px}
+.metrics {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px;margin-bottom:13px}
+.metric {display:flex;align-items:center;gap:10px;min-height:70px;border:1px solid var(--line);border-radius:10px;background:white;padding:9px 11px}
+.metric-primary {border-color:#ccd8f6;background:#f9fbff}
+.metric-icon {display:grid;place-items:center;flex:0 0 auto;width:35px;height:35px;border-radius:8px;background:#edf2fb;color:#3b5b96}
+.metric-icon svg {width:21px;height:21px}
+.metric-primary .metric-icon {background:#e4ebff;color:#355aca}
+.metric-number {font-variant-numeric:tabular-nums;font-size:26px;font-weight:800;line-height:.99;letter-spacing:-.045em}
+.metric-label {font-size:12px;font-weight:740;line-height:1.2;margin-top:4px}
+.metric-note {margin-left:auto;padding-left:6px;align-self:end;padding-bottom:2px;text-align:right;font-size:11px;color:#5d6d86;line-height:1.25}
+.results-grid {display:grid;gap:12px;grid-template-columns:minmax(0,1fr) minmax(290px,29%);align-items:start}
+.panel {border:1px solid var(--line);border-radius:11px;background:var(--white);overflow:hidden}
+.panel h2 {font-size:17px;font-weight:780;line-height:1.15;letter-spacing:-.028em}
+.panel-kicker {margin-bottom:4px;font-size:9.5px;color:#4d648c;font-weight:800;letter-spacing:.135em}
+.panel-head,.fresh-head,.trend-head {display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 13px 10px}
+.table-count {padding:4px 7px;border:1px solid #e4eaf5;border-radius:5px;background:#f1f5fc;color:#3b527e;font-size:10.5px;font-weight:750;white-space:nowrap}
+.table-wrap {overflow-x:auto}
+table {border-collapse:collapse;width:100%;text-align:left;font-size:12px}
+thead {background:#f0f4fa;color:#4a5d7c}
+th {padding:7px 10px;font-size:9.5px;line-height:1.2;text-transform:uppercase;font-weight:800;letter-spacing:.08em;white-space:nowrap}
+th:first-child, td:first-child {padding-left:13px}
+th:last-child, td:last-child {padding-right:13px}
+td {height:45px;padding:5px 10px;border-bottom:1px solid #edf1f7;vertical-align:middle}
+tbody tr:hover {background:#f9fbff}
+.company-button {display:block;text-align:left;background:none;border:none;padding:0;color:#1c2e53;font-size:12.5px;font-weight:760}
+.company-button:hover {color:#284cb5;text-decoration:underline;text-underline-offset:3px}
+.evidence-sub {display:block;margin-top:2px;color:#5a6b85;font-size:10.5px;line-height:1.15}
+.role-label {font-weight:700;color:#253759}
+.date-label {white-space:nowrap;color:#3a4d6d;font-variant-numeric:tabular-nums}
+.date-label.undated {color:#85591c;font-style:italic}
+.source-link,.unavailable-link {white-space:nowrap;text-decoration:none;font-size:11px;font-weight:750}
+.source-link:hover {text-decoration:underline;text-underline-offset:3px}
+.source-link .line-icon {margin-left:2px}
+.unavailable-link {color:#52637d}
+.table-footer {padding:8px 13px 9px;color:#5a6b85;font-size:11px;line-height:1.3}
+.empty-state {padding:24px 13px;border-top:1px solid #edf1f7}
+.empty-state h3 {font-size:14px;letter-spacing:-.02em}
+.empty-state p {margin-top:4px;color:var(--muted);font-size:12px;line-height:1.4}
+.sidebar {display:grid;gap:10px;min-width:0}
+.fresh-head {padding-bottom:9px}
+.health-indicator {display:inline-flex;align-items:center;gap:5px;border-radius:5px;padding:4px 6px;background:#ecf0f7;color:#40577e;font-size:10px;font-weight:790;line-height:1;white-space:nowrap}
+.health-indicator[data-status="ok"] {background:#e5f6ee;color:#18624d}
+.health-indicator[data-status="stale"] {background:#fff0d9;color:#825014}
+.health-indicator[data-status="offline"] {background:#fae8e8;color:#92363e}
+.fresh-list {padding:0 13px}
+.fresh-list div {display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.35fr);gap:7px;align-items:baseline;padding:5px 0;border-top:1px solid #edf1f7;font-size:11.5px;line-height:1.25}
+.fresh-list dt {color:#536682}
+.fresh-list dd {margin:0;text-align:right;color:#24385b;font-weight:690;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.stale-detail {margin:4px 13px 6px;padding:6px 7px;border-radius:5px;background:#fff4e3;color:#764b17;font-size:11px;line-height:1.35;overflow-wrap:anywhere}
+.fresh-footer {display:flex;align-items:center;justify-content:space-between;gap:9px;padding:0 13px;border-top:1px solid #edf1f7;color:#566783;font-size:10.5px}
+.refresh-button {min-height:28px}
+.refresh-button .line-icon {margin-right:2px}
+.trend-head {padding-bottom:6px}
+.trend-scope {font-size:10px;color:#52698f;text-align:right;max-width:44%;line-height:1.1}
+.chart {display:flex;height:51px;min-width:0;margin:2px 13px 0;gap:7px}
+.bar-item {flex:1;display:flex;flex-direction:column;align-items:center;min-width:0}
+.bar-track {display:flex;position:relative;flex:1;width:100%;min-height:0;align-items:end;justify-content:center;background:linear-gradient(to top,#e7eefc 1px,transparent 1px)}
+.bar-fill {max-width:35px;width:65%;height:var(--bar-percent);min-height:1px;border-radius:4px 4px 0 0;background:linear-gradient(#6b8bec,#3c66dc)}
+.bar-fill[data-empty="true"] {background:#a9bce6}
+.bar-count {position:absolute;top:0;right:4px;color:#27467b;font-size:9.5px;font-weight:780}
+.bar-label {max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:9px;margin-top:4px;color:#586a88;font-weight:680}
+.chart-note {padding:5px 13px 7px;color:#5a6b85;font-size:10px;line-height:1.2}
+.page-footer {display:flex;justify-content:space-between;gap:8px;padding:11px 0 14px;color:#596d89;font-size:10.5px;line-height:1.4}
+.page-footer span span {color:#8098bf;margin-inline:2px}
+dialog {border:1px solid #cbd8ef;border-radius:14px;width:min(90vw,510px);padding:18px;color:var(--ink);box-shadow:0 15px 50px #12234a49}
+dialog::backdrop {background:#14234470}
+.detail-header {display:flex;align-items:start;justify-content:space-between;gap:14px}
+.detail-header h2 {font-size:24px;line-height:1.1;letter-spacing:-.044em}
+.close-button {display:grid;place-items:center;background:#ecf1fa;border:0;border-radius:7px;color:#2d4b7f;font-size:20px;line-height:1;width:30px;height:30px}
+.detail-note {margin-top:9px;color:#5b6579;font-size:12px;line-height:1.4}
+.detail-fields {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px 15px;margin-top:13px}
+.detail-fields div {padding-top:8px;border-top:1px solid var(--line)}
+.detail-fields dt {color:#587091;font-size:10px;font-weight:760;text-transform:uppercase;letter-spacing:.07em}
+.detail-fields dd {margin:3px 0 0;font-size:13px;font-weight:700}
+#detail-excerpt {margin:14px 0;padding:11px;border-left:3px solid #6190ee;border-radius:4px;background:#edf3ff;color:#233d68;font-size:13px;line-height:1.45}
+.close-button .line-icon {width:16px;height:16px}
+.evidence-action {font-size:13px;font-weight:800;text-underline-offset:3px}
+@media(max-width:1050px) {.topbar-inner,.page{width:min(100% - 40px,1320px)}.metric-note{display:none}}
+@media(max-width:790px) {
+  .intro-context{display:none}
+  .filterbar{flex-wrap:wrap;gap:7px 12px;padding:9px 0}
+  .filter-title{order:1}
+  .filter-fields{order:3;flex:1 1 100%;grid-template-columns:1fr 1.45fr}
+  #clear-filters{order:2;margin-left:auto;min-height:25px}
+  .results-grid{grid-template-columns:1fr}
+  .sidebar{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:510px) {
+  .topbar-inner,.page{width:calc(100% - 24px)}
+  .topbar-inner{min-height:55px}
+  .brand{gap:7px}
+  .brand-icon{width:30px;height:30px}
+  .brand-name{font-size:15px}
+  .header-caption,.header-divider{display:none}
+  .mode-badge{font-size:9px;letter-spacing:.025em}
+  .page{padding-top:19px}
+  h1{font-size:31px}
+  .intro{margin-bottom:14px}
+  .intro-copy{font-size:13px;line-height:1.35}
+  .ask-panel{padding:10px 9px}
+  .ask-top h2{font-size:13px}
+  .example-btn{font-size:11px}
+  #ask-form{display:grid;grid-template-columns:1fr}
+  #question{font-size:16px}
+  #ask-submit{padding:8px 11px}
+  .interpretation{font-size:11.5px}
+  .field{font-size:11px;gap:4px;padding-left:6px}
+  .field select{font-size:11px}
+  .metrics{gap:5px;margin-bottom:9px}
+  .metric{min-height:59px;padding:7px 5px;gap:0}
+  .metric-icon{display:none}
+  .metric-number{font-size:22px}
+  .metric-label{font-size:10.5px}
+  th,td{padding-inline:4px}
+  th:first-child,td:first-child{padding-left:7px}
+  th:last-child,td:last-child{padding-right:7px}
+  td{font-size:10px;line-height:1.16}
+  .company-button{font-size:11px}
+  .source-link,.unavailable-link{font-size:10px;white-space:normal}
+  .evidence-sub{font-size:9px}
+  .sidebar{grid-template-columns:1fr}
+  .page-footer{flex-direction:column}
+}
+@media(prefers-reduced-motion:reduce) {*,*::before,*::after {animation-duration:0s !important;transition-duration:0s !important;scroll-behavior:auto !important}}
+
+.portable-actions {display:flex;align-items:center;gap:11px}
+.portable-link {color:#3157af;font-size:12px;font-weight:720;text-underline-offset:3px;white-space:nowrap}
+.portable-banner {display:flex;gap:9px;align-items:baseline;padding:8px 11px;margin:0 0 10px;border:1px solid #ebdfc8;border-radius:7px;background:#fcf5e7;color:#6b4e20;font-size:11.5px;line-height:1.45}
+.portable-banner strong {white-space:nowrap}
+.portable-card {width:min(100% - 32px,680px);margin:38px auto;padding:clamp(18px,5vw,38px);border:1px solid #dce4ef;border-radius:12px;background:white;box-shadow:0 3px 24px #13274f0e}
+.portable-card-header {margin:0 0 12px;color:#42649a;font-weight:800;font-size:11px;letter-spacing:.11em}
+.portable-card h1 {font-size:clamp(26px,4vw,38px);margin-bottom:10px}
+.portable-card a {font-size:13px;font-weight:720;text-underline-offset:3px}
+.portable-card dl {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:15px}
+.portable-card dl div {padding:8px 0;border-top:1px solid #dce4ef}
+.portable-card dt {font-weight:700;font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:#526786}
+.portable-card dd {margin:5px 0 0;font-size:14px}
+.portable-card blockquote {margin:15px 0;padding:12px;border-left:4px solid #557de0;background:#eef4ff;color:#213b6b;font-size:15px;line-height:1.45}
+.portable-evidence-note {padding:9px 10px;background:#fcf5e7;color:#6b4e20;border-radius:6px;font-size:13px;line-height:1.4}
+@media(max-width:570px) {.portable-actions{gap:6px}.portable-link{font-size:10px}.portable-banner{display:block}.portable-banner strong{margin-right:4px}}
+@media(max-width:370px) {.topbar-inner{gap:7px}.portable-actions{flex-direction:column;align-items:flex-end;gap:3px;padding:5px 0}.portable-actions .mode-badge{padding:3px 5px}}
+
+</style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand" aria-label="GCC Signal Desk">
+        <div class="brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none"><path d="M7 22V16M13 22V12M19 22V8M25 22V15" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><path d="M7 25h18" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" opacity=".55"/></svg>
+        </div>
+        <span class="brand-name">GCC <strong>Signal Desk</strong></span>
+        <span class="header-divider" aria-hidden="true"></span>
+        <span class="header-caption">ACCOUNT RESEARCH</span>
+      </div>
+      <div class="portable-actions"><a class="portable-link" href="./materials.html">Leadership materials</a><div class="mode-badge" id="mode-badge"><span class="mode-dot"></span><span id="mode-label">Connecting</span></div></div>
+    </div>
+  </header>
+  <main class="page">
+    <section class="intro" aria-labelledby="page-title">
+      <div>
+        <p class="eyebrow"><span class="eyebrow-line"></span> INDIA GCC INTELLIGENCE</p>
+        <h1 id="page-title">Find accounts with hiring signals</h1>
+        <p class="intro-copy">Turn an account research question into a shortlist you can verify.</p>
+      </div>
+      <div class="intro-context" aria-hidden="true"><span>01</span> ASK <svg class="line-icon" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h9M8 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg> <span>02</span> REFINE <svg class="line-icon" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h9M8 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg> <span>03</span> VERIFY</div>
+    </section>
+
+    <p class="portable-banner"><strong>Browser-only demo</strong> Fictional companies and evidence. Date windows end on 3 Dec 2026. No live hiring feed is connected.</p>
+    <section class="ask-panel" aria-labelledby="ask-title">
+      <div class="ask-top">
+        <span class="ask-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M12 2.8a9.2 9.2 0 0 0-9.2 9.2c0 1.9.6 3.7 1.6 5.1l-.8 3.3 3.3-.8a9.2 9.2 0 1 0 5.1-16.8Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="m12 7.3.9 2.9 2.9.9-2.9.9-.9 2.9-.9-2.9-2.9-.9 2.9-.9.9-2.9Z" fill="currentColor"/><circle cx="16.4" cy="15.5" r="1" fill="currentColor"/></svg>
+        </span>
+        <h2 id="ask-title">Ask the research agent</h2>
+        <button id="use-example" class="example-btn" type="button"><svg class="line-icon" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 3v7h8M9 7l3 3-3 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg> Try the example</button>
+      </div>
+      <form id="ask-form">
+        <label for="question" class="sr-only">Account research question</label>
+        <input id="question" name="question" type="text" maxlength="500" placeholder="Ask about a city, industry, role or timeframe" autocomplete="off" required>
+        <button id="ask-submit" type="submit">Ask agent <svg class="line-icon" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 12 12 4M6 4h6v6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      </form>
+      <div id="interpretation" class="interpretation" role="status">Loading the example search…</div>
+    </section>
+
+    <section class="filterbar" aria-label="Refine the current shortlist">
+      <h2 class="filter-title">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 6h14M5 12h14M5 18h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="9" cy="6" r="1.7" fill="var(--page)" stroke="currentColor" stroke-width="1.5"/><circle cx="15" cy="12" r="1.7" fill="var(--page)" stroke="currentColor" stroke-width="1.5"/><circle cx="10" cy="18" r="1.7" fill="var(--page)" stroke="currentColor" stroke-width="1.5"/></svg>
+        Filters
+      </h2>
+      <div class="filter-fields">
+        <label class="field" for="city"><span>City</span><select id="city"><option value="">All cities</option></select></label>
+        <label class="field" for="sector"><span>Sector</span><select id="sector"><option value="">All sectors</option></select></label>
+        <label class="field" for="role"><span>Role</span><select id="role"><option value="">All roles</option></select></label>
+        <label class="field" for="days"><span>Lookback</span><select id="days"><option value="">Any date</option></select></label>
+      </div>
+      <button id="clear-filters" class="plain-btn" type="button">Clear filters</button>
+    </section>
+
+    <div id="request-alert" class="request-alert" hidden role="alert"></div>
+
+    <section class="metrics" aria-label="Shortlist counts">
+      <article class="metric metric-primary">
+        <div class="metric-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M4 20V8l8-4v16M12 9l8 3v8H4M7.5 10.5h1m-1 3h1m-1 3h1m7-2.5h1m-1 3h1" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <div class="metric-info"><p id="count-accounts" class="metric-number">—</p><p class="metric-label">Matched companies</p></div>
+        <p class="metric-note">Unique accounts<br>in this shortlist</p>
+      </article>
+      <article class="metric">
+        <div class="metric-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M6 4h8l4 4v12H6V4Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M14 4v5h4m-9 4h6m-6 3h6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <div class="metric-info"><p id="count-evidence" class="metric-number">—</p><p class="metric-label">Evidence records</p></div>
+        <p class="metric-note">One row per<br>source observation</p>
+      </article>
+      <article class="metric">
+        <div class="metric-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 6h14v14H5V6Zm3-2v4m8-4v4M5 10h14m-9 4 4 4m0-4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <div class="metric-info"><p id="count-undated" class="metric-number">—</p><p class="metric-label">Undated records</p></div>
+        <p class="metric-note" id="undated-note">Excluded from<br>date filters</p>
+      </article>
+    </section>
+
+    <div class="results-grid">
+      <section class="panel evidence-panel" aria-labelledby="evidence-title">
+        <header class="panel-head">
+          <div><p class="panel-kicker">SHORTLIST</p><h2 id="evidence-title">Hiring evidence</h2></div>
+          <span class="table-count" id="table-count">0 records</span>
+        </header>
+        <div id="records-wrap" class="table-wrap">
+          <table>
+            <thead><tr><th scope="col">Company</th><th scope="col">Hiring signal</th><th scope="col">Observed</th><th scope="col">Evidence</th></tr></thead>
+            <tbody id="records"></tbody>
+          </table>
+        </div>
+        <div id="empty-state" class="empty-state" hidden>
+          <h3 id="empty-title">No evidence matches these filters</h3>
+          <p id="empty-copy">Try a wider date range or remove one filter.</p>
+        </div>
+        <div class="table-footer" id="table-footer">Open any evidence link to inspect the source. Select a company for the record details.</div>
+      </section>
+
+      <aside class="sidebar" aria-label="Evidence trend and data freshness">
+        <section class="panel freshness" aria-labelledby="freshness-title">
+          <header class="fresh-head">
+            <div><p class="panel-kicker">SOURCE HEALTH</p><h2 id="freshness-title">Data freshness</h2></div>
+            <span id="sync-status" class="health-indicator" data-status="unavailable"><span class="health-dot"></span><span id="sync-label">Connecting</span></span>
+          </header>
+          <dl class="fresh-list">
+            <div><dt>Source</dt><dd id="data-source">—</dd></div>
+            <div><dt>Latest record</dt><dd id="latest-record">—</dd></div>
+            <div><dt>Last successful read</dt><dd id="last-sync">—</dd></div>
+          </dl>
+          <p id="stale-detail" class="stale-detail" hidden></p>
+          <footer class="fresh-footer"><span id="poll-interval">Waiting for source</span><button type="button" class="plain-btn refresh-button" id="refresh-data"><svg class="line-icon" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M13 8a5 5 0 1 1-1.4-3.5L14 7m0-4v4h-4" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"/></svg> Refresh</button></footer>
+        </section>
+        <section class="panel trend" aria-labelledby="trend-title">
+          <header class="trend-head"><div><p class="panel-kicker">DATED SIGNALS</p><h2 id="trend-title">Evidence over time</h2></div><span class="trend-scope" id="series-scope"></span></header>
+          <div id="series" class="chart" role="img" aria-label="No evidence loaded yet"></div>
+          <p class="chart-note" id="chart-note">Counts by observation date for the selected filters.</p>
+        </section>
+      </aside>
+    </div>
+
+    <footer class="page-footer">
+      <span>GCC Signal Desk <span aria-hidden="true">/</span> Independent research prototype</span>
+      <span id="footer-note">Source observations are signals, not proof of open positions.</span>
+    </footer>
+  </main>
+
+  <dialog id="record-dialog" aria-labelledby="detail-title">
+    <div class="detail-header">
+      <div><p class="panel-kicker" id="detail-kicker">EVIDENCE RECORD</p><h2 id="detail-title">Evidence details</h2></div>
+      <button class="close-button" id="close-detail" type="button" aria-label="Close evidence details"><svg class="line-icon" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="m4 4 8 8m0-8-8 8" stroke="currentColor" stroke-width="1.55" stroke-linecap="round"/></svg></button>
+    </div>
+    <p id="detail-note" class="detail-note"></p>
+    <dl id="detail-fields" class="detail-fields"></dl>
+    <blockquote id="detail-excerpt"></blockquote>
+    <a id="detail-source" class="evidence-action" target="_blank" rel="noopener noreferrer">Open supporting source <svg class="line-icon" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 12 12 4M6 4h6v6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+  </dialog>
+<script>
+window.GCC_PORTABLE_CONFIG = {"fixture":{"sourceName":"GCC Signal Desk demo feed","records":[{"id":"demo-01","company":"Aster Meridian Bank","city":"Bengaluru","sector":"Banking, financial services & insurance","role":"Data engineer","observedOn":"2026-11-27","sourceName":"Fictional careers listing","sourceUrl":"/evidence/demo-01","excerpt":"The Bengaluru capability centre listed a data engineer role for its risk reporting platform."},{"id":"demo-02","company":"Juniper Ledger Financial","city":"Bengaluru","sector":"Banking, financial services & insurance","role":"Data engineer","observedOn":"2026-11-20","sourceName":"Fictional careers listing","sourceUrl":"/evidence/demo-02","excerpt":"The Bengaluru data platform team posted a data engineer opening for analytics pipelines."},{"id":"demo-03","company":"Sable Harbor Assurance","city":"Bengaluru","sector":"Banking, financial services & insurance","role":"Data engineer","observedOn":"2026-11-12","sourceName":"Fictional careers listing","sourceUrl":"/evidence/demo-03","excerpt":"The Bengaluru centre posted a data engineer opening supporting insurance claims analytics."},{"id":"demo-04","company":"Aster Meridian Bank","city":"Bengaluru","sector":"Banking, financial services & insurance","role":"Data engineer","observedOn":"2026-11-08","sourceName":"Fictional hiring notice","sourceUrl":"/evidence/demo-04","excerpt":"A separate hiring notice sought a data engineer for the centre’s collections data team."},{"id":"demo-05","company":"Quartz Bay Credit","city":"Bengaluru","sector":"Banking, financial services & insurance","role":"Data engineer","observedOn":"2026-10-28","sourceName":"Fictional careers listing","sourceUrl":"/evidence/demo-05","excerpt":"The Bengaluru centre advertised a data engineering position for a credit reporting system."},{"id":"demo-06","company":"Linden Arc Securities","city":"Bengaluru","sector":"Banking, financial services & insurance","role":"Data engineer","observedOn":null,"sourceName":"Fictional undated listing","sourceUrl":"/evidence/demo-06","excerpt":"An undated careers-page entry describes a Bengaluru data engineering position."},{"id":"demo-07","company":"Aster Meridian Bank","city":"Bengaluru","sector":"Banking, financial services & insurance","role":"Cloud engineer","observedOn":"2026-11-19","sourceName":"Fictional careers listing","sourceUrl":"/evidence/demo-07","excerpt":"The shared platforms team listed a cloud engineering opening."},{"id":"demo-08","company":"Ironbark Transit Systems","city":"Bengaluru","sector":"Manufacturing","role":"Data engineer","observedOn":"2026-11-24","sourceName":"Fictional careers listing","sourceUrl":"/evidence/demo-08","excerpt":"The centre listed a data engineering opening supporting equipment telemetry."},{"id":"demo-09","company":"Marigold Coast Health","city":"Chennai","sector":"Healthcare","role":"Data engineer","observedOn":"2026-11-21","sourceName":"Fictional careers listing","sourceUrl":"/evidence/demo-09","excerpt":"The Chennai centre advertised an opening for a data engineer in health analytics."},{"id":"demo-10","company":"Alder Strand Payments","city":"Hyderabad","sector":"Banking, financial services & insurance","role":"Data engineer","observedOn":"2026-11-28","sourceName":"Fictional careers listing","sourceUrl":"/evidence/demo-10","excerpt":"A Hyderabad team listed a data engineer role in payments operations."},{"id":"demo-11","company":"Kite Ridge Software","city":"Pune","sector":"Technology","role":"Software engineer","observedOn":"2026-11-16","sourceName":"Fictional careers listing","sourceUrl":"/evidence/demo-11","excerpt":"The Pune engineering centre listed an opening for a software engineer."},{"id":"demo-12","company":"Coral Spruce Retail","city":"Mumbai","sector":"Retail","role":"Data analyst","observedOn":"2026-11-29","sourceName":"Fictional careers listing","sourceUrl":"/evidence/demo-12","excerpt":"The Mumbai operations centre posted a data analyst role for inventory reporting."},{"id":"demo-13","company":"Willow Beacon Consulting","city":"Delhi NCR","sector":"Professional services","role":"Cloud engineer","observedOn":"2026-11-06","sourceName":"Fictional careers listing","sourceUrl":"/evidence/demo-13","excerpt":"The Delhi NCR team listed an opening for a cloud engineer."}]},"vocabulary":{"city":{"Bengaluru":["Bangalore"],"Chennai":["Madras"],"Hyderabad":[],"Pune":[],"Mumbai":["Bombay"],"Delhi NCR":["NCR","National Capital Region"],"Kolkata":["Calcutta"],"Ahmedabad":[],"Kochi":["Cochin"]},"sector":{"Banking, financial services & insurance":["BFSI","banking financial services and insurance","banking financial services insurance","banking financial services and insurance sector"],"Healthcare":["health care"],"Manufacturing":["industrial"],"Technology":["tech"],"Retail":[],"Professional services":["consulting"],"Telecommunications":["telecom"]},"role":{"Data engineer":["data engineers","data engineering"],"Cloud engineer":["cloud engineers","cloud engineering"],"Software engineer":["software engineers","software engineering","software developer","software developers"],"Data analyst":["data analysts","data analytics"],"Data scientist":["data scientists","data science"],"Platform engineer":["platform engineers","platform engineering"]}},"neutralWords":["a","account","accounts","all","among","an","and","any","are","at","available","based","below","by","candidate","candidates","capability","center","centers","centre","centres","check","companies","company","could","date","dates","did","do","does","evidence","find","for","from","gcc","gccs","give","global","had","has","have","having","hiring","hirings","how","i","in","india","is","job","jobs","list","look","looking","many","match","matches","me","of","open","opening","openings","please","position","positions","posting","postings","provide","quickly","recruiting","review","role","roles","sector","sectors","shortlist","show","signals","some","supporting","the","there","time","to","want","were","what","which","who","with","would","you"],"dateOptions":[7,14,30,60,90,180,365],"asOf":"2026-12-03"};
+"use strict";
+
+(function () {
+  const config = window.GCC_PORTABLE_CONFIG;
+  const dimensions = {city: "cities", sector: "sectors", role: "roles"};
+  const empty = {city: "", sector: "", role: "", days: null};
+  const millisPerDay = 86400000;
+  const asOf = Date.parse(config.asOf + "T00:00:00Z");
+  const pollSeconds = 5;
+  const neutral = new Set(config.neutralWords);
+  let snapshot, inFlight;
+  let nextRead = 0;
+  let lastSuccess = 0;
+  let dataset = "";
+  let revision = 0;
+  let error = "";
+  let embeddedOnly = !["http:", "https:"].includes(location.protocol);
+  const feedUrl = new URL("./demo_records.json", location.href);
+  const dateFormatter = new Intl.DateTimeFormat("en-US", {month: "short", day: "numeric", timeZone: "UTC"});
+
+  const normal = (text) => text.normalize("NFKD").toLocaleLowerCase("en").replace(/\p{M}/gu, "").match(/[\p{L}\p{N}]+/gu)?.join(" ") || "";
+  const iso = (ms) => new Date(ms).toISOString().slice(0, 10);
+  const dayFlags = /(?:(?:in|during|over) (?:the )?)?(?:past|last|previous|within) (?:the )?(\d{1,4}) (days?|weeks?|months?)\b/gu;
+
+  function evidenceLink(id) {
+    const uri = new URL(location.href);
+    uri.hash = "evidence=" + encodeURIComponent(id);
+    return uri.href;
+  }
+
+  function ensureSnapshot(raw) {
+    if (!raw || typeof raw.sourceName !== "string" || !Array.isArray(raw.records)) {
+      throw new Error("The published demo snapshot has an invalid schema.");
+    }
+    const keys = ["id", "company", "city", "sector", "role", "sourceName", "sourceUrl", "excerpt"];
+    const ids = new Set();
+    const records = raw.records.map((record) => {
+      if (!record || keys.some((key) => typeof record[key] !== "string" || !record[key].trim())
+          || !/^[a-zA-Z0-9][a-zA-Z0-9_-]{0,79}$/.test(record.id)
+          || ids.has(record.id) || record.sourceUrl !== "/evidence/" + record.id
+          || (record.observedOn !== null && (!/^\d{4}-\d{2}-\d{2}$/.test(record.observedOn)
+             || Number.isNaN(Date.parse(record.observedOn)) || iso(Date.parse(record.observedOn)) !== record.observedOn))) {
+        throw new Error("The published demo snapshot contains an invalid record.");
+      }
+      ids.add(record.id);
+      return {...record, sourceUrl: evidenceLink(record.id)};
+    });
+    return {name: raw.sourceName, records};
+  }
+
+  function useSnapshot(raw) {
+    const candidate = ensureSnapshot(raw);
+    const signature = JSON.stringify(raw);
+    if (signature !== dataset) {
+      revision++;
+      dataset = signature;
+    }
+    snapshot = candidate;
+    lastSuccess = Date.now();
+    error = "";
+  }
+
+  async function refresh(force = false) {
+    if (inFlight) return inFlight;
+    if (snapshot && !force && Date.now() < nextRead) return;
+    inFlight = (async () => {
+      try {
+        if (embeddedOnly) {
+          useSnapshot(config.fixture);
+          return;
+        }
+        let response;
+        try {
+          response = await fetch(feedUrl, {cache: "no-store", credentials: "same-origin", signal: AbortSignal.timeout(3500)});
+        } catch {
+          throw new Error("The published demo snapshot could not be reached.");
+        }
+        if (!response.ok || response.headers.get("content-type")?.includes("text/html")) {
+          throw new Error("The published demo snapshot could not be opened.");
+        }
+        let decoded;
+        try {
+          decoded = await response.json();
+        } catch {
+          throw new Error("The published demo snapshot is not valid JSON.");
+        }
+        useSnapshot(decoded);
+      } catch (cause) {
+        if (!snapshot) {
+          embeddedOnly = true;
+          useSnapshot(config.fixture);
+        } else {
+          error = cause.message;
+        }
+      } finally {
+        nextRead = Date.now() + pollSeconds * 1000 - 160;
+      }
+    })();
+    try {
+      await inFlight;
+    } finally {
+      inFlight = null;
+    }
+  }
+
+  function matchSpans(text, field, records) {
+    const names = new Map(records.map((row) => [normal(row[field]), row[field]]));
+    const terms = new Map(Object.entries(config.vocabulary[field]));
+    for (const label of names.values()) if (!terms.has(label)) terms.set(label, []);
+    const hits = [];
+    for (const [label, extras] of terms) {
+      const aliases = [label, ...extras];
+      const categoricalAliases = [...new Set(aliases.map((word) => names.get(normal(word))).filter(Boolean))];
+      const resolved = names.get(normal(label)) || (categoricalAliases.length === 1 ? categoricalAliases[0] : label);
+      for (const word of aliases) {
+        const phrase = normal(word);
+        if (!phrase) continue;
+        const pattern = new RegExp("(?<![\\p{L}\\p{N}])" + phrase + "(?![\\p{L}\\p{N}])", "gu");
+        for (const match of text.matchAll(pattern)) hits.push([match.index, match.index + match[0].length, names.get(phrase) || resolved]);
+      }
+    }
+    const chosen = [];
+    for (const hit of hits.sort((a, b) => ((b[1] - b[0]) - (a[1] - a[0])) || a[0] - b[0])) {
+      if (!chosen.some(([start, end]) => hit[0] < end && hit[1] > start)) chosen.push(hit);
+    }
+    return chosen;
+  }
+
+  function interpret(question, records) {
+    const q = normal(question);
+    if (!q) return {issue: "Enter a question with a city, industry, role or date window."};
+    if (/\b(?:not|without|except|exclude|excluding|before|after|since|between)\b/u.test(q)) {
+      return {issue: "Use inclusive filters and a relative window such as “past 30 days”. Try a single city, sector and role."};
+    }
+    const filters = {...empty};
+    const consumed = Array(q.length).fill(false);
+    const cover = (start, end) => consumed.fill(true, start, end);
+    const spans = [];
+    for (const field of Object.keys(dimensions)) {
+      const hits = matchSpans(q, field, records);
+      const labels = [...new Set(hits.map((hit) => hit[2]))].sort();
+      if (labels.length > 1) return {issue: "I found more than one " + field + " (" + labels.join(", ") + "). Choose one " + field + " for this search."};
+      if (labels.length) {
+        filters[field] = labels[0];
+        for (const [start, end] of hits) {
+          if (spans.some(([a, b]) => start < b && end > a)) return {issue: "A phrase matched more than one filter. Rephrase using distinct terms or choose filters directly."};
+          spans.push([start, end]);
+          cover(start, end);
+        }
+      }
+    }
+
+    const dates = [...q.matchAll(dayFlags)];
+    if (dates.length > 1) return {issue: "I found more than one date window. Choose just one."};
+    if (dates.length) {
+      const [match, amount, units] = dates[0];
+      if (units.startsWith("month")) return {issue: "Use an exact number of days or weeks so the date window is unambiguous."};
+      filters.days = Number(amount) * (units.startsWith("week") ? 7 : 1);
+      if (filters.days < 1 || filters.days > 365) return {issue: "Use a look-back window from 1 to 365 days."};
+      cover(dates[0].index, dates[0].index + match.length);
+    }
+    const all = q.match(/\b(?:all time|all dates|any time|any date|ever)\b/u);
+    if (all) {
+      if (dates.length) return {issue: "Choose a date window or all dates, not both."};
+      cover(all.index, all.index + all[0].length);
+    }
+    const unmatched = q.split("").map((char, i) => consumed[i] ? " " : char).join("").split(/\s+/).filter((term) => term && !neutral.has(term));
+    if (unmatched.length) {
+      const tail = [...new Set(unmatched)].join(" ").slice(0, 105).trim();
+      return {issue: "I couldn't map “" + tail + "” to a supported filter. Use one city, one industry, one role and an explicit window in days or weeks."};
+    }
+    if (!Object.values(filters).some(Boolean) && !all) return {issue: "Add at least one city, industry, role or date window so I know which evidence you want."};
+    return {filters};
+  }
+
+  function optionsFor(records, filters) {
+    const options = {};
+    for (const [key, plural] of Object.entries(dimensions)) {
+      options[plural] = [...new Set(records.map((row) => row[key]).concat(filters[key] || []).filter(Boolean))].sort((a, b) => a.localeCompare(b, "en"));
+    }
+    options.days = [...new Set(config.dateOptions.concat(filters.days || []))].sort((a, b) => a - b);
+    return options;
+  }
+
+  function chart(records, activeDays) {
+    const relevant = records.map((row) => row.observedOn).filter(Boolean).sort();
+    const start = activeDays ? asOf - (activeDays - 1) * millisPerDay : relevant.length ? Date.parse(relevant[0]) : asOf - 29 * millisPerDay;
+    const length = (asOf - start) / millisPerDay + 1;
+    const bins = Math.min(4, length);
+    return [...Array(bins)].map((_, i) => {
+      const first = start + Math.floor(i * length / bins) * millisPerDay;
+      const last = start + (Math.floor((i + 1) * length / bins) - 1) * millisPerDay;
+      const lower = iso(first), upper = iso(last);
+      const label = first === last ? dateFormatter.format(first) : dateFormatter.format(first) + "–" + dateFormatter.format(last);
+      return {label, start: lower, end: upper, count: relevant.filter((x) => lower <= x && x <= upper).length};
+    });
+  }
+
+  function answer(question, rawFilters) {
+    const records = snapshot.records;
+    const parsed = question == null ? {filters: rawFilters} : interpret(question, records);
+    const filters = {...empty, ...parsed.filters};
+    const categorical = parsed.issue ? [] : records.filter((row) => Object.keys(dimensions).every(
+      (field) => !filters[field] || row[field].toLowerCase() === filters[field].toLowerCase()));
+    const lower = filters.days ? iso(asOf - (filters.days - 1) * millisPerDay) : null;
+    const matches = categorical.filter((row) => row.observedOn
+      ? row.observedOn <= config.asOf && (!lower || lower <= row.observedOn) : !lower)
+      .sort((a, b) => (b.observedOn || "").localeCompare(a.observedOn || ""));
+    const summary = {
+      accounts: new Set(matches.map((row) => normal(row.company) || row.company.toLowerCase())).size,
+      evidence: matches.length,
+      missingDates: categorical.filter((row) => !row.observedOn).length,
+      futureDates: categorical.filter((row) => row.observedOn && row.observedOn > config.asOf).length,
+      seriesScope: filters.days ? "Past " + filters.days + " days" : "All dated matches",
+    };
+    return {
+      filters, options: optionsFor(records, filters), summary, records: matches, series: chart(matches, filters.days),
+      interpretation: {status: parsed.issue ? "clarify" : matches.length ? "ready" : "empty", message: parsed.issue || "", question},
+      sync: {
+        mode: "demo", source: embeddedOnly ? "Bundled synthetic snapshot" : "Published synthetic snapshot",
+        latestRecordAt: records.map((row) => row.observedOn).filter((day) => day && day <= config.asOf).sort().at(-1),
+        lastSuccessAt: new Date(lastSuccess).toISOString(), status: error ? "stale" : "ok", error,
+        pollSeconds: embeddedOnly ? 0 : pollSeconds, clockDate: config.asOf,
+        ageSeconds: (Date.now() - lastSuccess) / 1000, revision,
+      },
+    };
+  }
+
+  async function readResponse(route, options) {
+    const url = new URL(route, "https://portable.invalid/");
+    if (url.pathname === "/api/ask") {
+      const {question} = JSON.parse(options.body);
+      if (typeof question !== "string" || question.trim().length > 500) throw new Error("Enter a question of up to 500 characters.");
+      await refresh();
+      return answer(question, null);
+    }
+    const params = url.searchParams;
+    const filters = {...empty};
+    const days = params.get("days");
+    for (const key of Object.keys(dimensions)) filters[key] = params.get(key) || "";
+    if (days) {
+      if (!/^\d+$/.test(days) || Number(days) < 1 || Number(days) > 365) throw new Error("Days must be a number from 1 to 365.");
+      filters.days = Number(days);
+    }
+    await refresh(params.get("refresh") === "1");
+    return answer(null, filters);
+  }
+
+  function evidenceMode() {
+    return location.hash.startsWith("#evidence=");
+  }
+
+  async function showEvidence() {
+    const id = new URLSearchParams(location.hash.slice(1)).get("evidence");
+    const home = new URL(location.href);
+    home.hash = "";
+    const make = (tag, text) => {
+      const node = document.createElement(tag);
+      node.textContent = text;
+      return node;
+    };
+    const header = make("header", "GCC SIGNAL DESK / DEMO EVIDENCE");
+    header.className = "portable-card-header";
+    const main = make("main", "");
+    main.className = "portable-card";
+    const back = make("a", "Back to dashboard");
+    back.href = home.href;
+    main.append(header, back, make("p", "Loading synthetic evidence…"));
+    document.body.replaceChildren(main);
+    await refresh();
+    const record = snapshot.records.find((row) => row.id === id);
+    if (!record) {
+      main.replaceChildren(header, make("h1", "Evidence not found"), make("p", "This record is not in the current demo snapshot."), back);
+      return;
+    }
+    document.title = record.company + " · Fictional evidence";
+    const facts = make("dl", "");
+    for (const [key, value] of [
+      ["Location", record.city], ["Industry", record.sector], ["Hiring signal", record.role],
+      ["Observed date", record.observedOn || "Undated"], ["Source type", record.sourceName], ["Record ID", record.id]
+    ]) {
+      const group = make("div", "");
+      group.append(make("dt", key), make("dd", value));
+      facts.append(group);
+    }
+    const note = make("p", "Synthetic demo. This card is fictional and does not verify an opening at a real employer.");
+    note.className = "portable-evidence-note";
+    main.replaceChildren(header, make("h1", record.company), note, facts, make("blockquote", record.excerpt), back);
+  }
+
+  window.addEventListener("hashchange", () => location.reload());
+  window.GCC_PORTABLE = {readResponse, evidenceMode, showEvidence};
+})();
+
+if (window.GCC_PORTABLE.evidenceMode()) {
+  window.GCC_PORTABLE.showEvidence();
+} else {
+"use strict";
+
+const exampleQuestion = "Which Bengaluru GCCs in banking, financial services and insurance have evidence of hiring data engineers in the past 30 days?";
+const byId = (id) => document.getElementById(id);
+const controls = ["city", "sector", "role", "days"];
+const allLabels = {city: "All cities", sector: "All sectors", role: "All roles", days: "Any date"};
+const optionNames = {city: "cities", sector: "sectors", role: "roles", days: "days"};
+const localDate = new Intl.DateTimeFormat("en-IN", {day: "numeric", month: "short", year: "numeric", timeZone: "UTC"});
+const localSync = new Intl.DateTimeFormat("en-IN", {day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", second: "2-digit", hourCycle: "h23", timeZone: "Asia/Kolkata"});
+const state = {payload: null, view: "agent", clarification: null, version: 0, busy: false, timer: 0, lastFocus: null};
+
+function make(tag, value = "", className = "") {
+  const node = document.createElement(tag);
+  if (className) node.className = className;
+  node.textContent = String(value ?? "");
+  return node;
+}
+
+function linkIcon() {
+  const ns = "http://www.w3.org/2000/svg";
+  const svg = document.createElementNS(ns, "svg");
+  svg.setAttribute("class", "line-icon");
+  svg.setAttribute("viewBox", "0 0 16 16");
+  svg.setAttribute("fill", "none");
+  svg.setAttribute("aria-hidden", "true");
+  const path = document.createElementNS(ns, "path");
+  for (const [key, value] of Object.entries({
+    d: "M4 12 12 4M6 4h6v6", stroke: "currentColor",
+    "stroke-width": "1.6", "stroke-linecap": "round", "stroke-linejoin": "round"
+  })) path.setAttribute(key, value);
+  svg.append(path);
+  return svg;
+}
+
+function getControlFilters() {
+  return Object.fromEntries(controls.map((key) => [key, byId(key).value]));
+}
+
+function dateLabel(value) {
+  if (!value) return "";
+  const stamp = new Date(value);
+  return Number.isNaN(stamp.getTime()) ? "" : localDate.format(stamp);
+}
+
+function syncLabel(value) {
+  if (!value) return "";
+  const stamp = new Date(value);
+  return Number.isNaN(stamp.getTime()) ? "" : localSync.format(stamp) + " IST";
+}
+
+function ageLabel(seconds) {
+  if (!Number.isFinite(seconds)) return "age unknown";
+  const safe = Math.max(0, Math.round(seconds));
+  if (safe < 1) return "less than a second old";
+  if (safe < 60) return safe + (safe === 1 ? " second old" : " seconds old");
+  if (safe < 3600) return Math.floor(safe / 60) + " min old";
+  if (safe < 86400) return Math.floor(safe / 3600) + " hr old";
+  return Math.floor(safe / 86400) + (safe < 172800 ? " day old" : " days old");
+}
+
+function sourceURL(value) {
+  if (!value) return null;
+  try {
+    const url = new URL(value, window.location.href);
+    if (["http:", "https:"].includes(url.protocol) && !url.username && !url.password) return url.href;
+    if (url.protocol === "file:" && url.pathname === location.pathname && url.hash.startsWith("#evidence=")) return url.href;
+  } catch {
+    // A malformed URL remains visible as an unavailable evidence link.
+  }
+  return null;
+}
+
+function setLink(node, url) {
+  if (url) {
+    node.href = url;
+    node.target = "_blank";
+    node.rel = "noopener noreferrer";
+  } else {
+    node.removeAttribute("href");
+  }
+}
+
+function updateControls(options, filters) {
+  for (const key of controls) {
+    const select = byId(key);
+    const values = (options?.[optionNames[key]] || []).map(String);
+    const selected = String(filters?.[key] ?? "");
+    if (selected && !values.includes(selected)) values.push(selected);
+    const signature = JSON.stringify(values);
+    if (select.dataset.signature !== signature) {
+      const entries = [new Option(allLabels[key], ""), ...values.map((value) =>
+        new Option(key === "days" ? "Past " + value + " days" : value, value))];
+      select.replaceChildren(...entries);
+      select.dataset.signature = signature;
+    }
+    select.value = selected;
+  }
+  byId("clear-filters").disabled = controls.every((key) => !byId(key).value);
+}
+
+function filterSummary(filters) {
+  if (!filters) return "No filters applied";
+  return [filters.city, filters.sector, filters.role, filters.days ? "Past " + filters.days + " days" : null].filter(Boolean).join(" · ") || "All cities, sectors, roles and dates";
+}
+
+function renderInterpretation() {
+  const node = byId("interpretation");
+  if (state.clarification) {
+    node.dataset.status = "clarify";
+    node.replaceChildren(make("strong", "Please clarify"), document.createTextNode(" · " + state.clarification + (state.payload ? " Shortlist unchanged." : "")));
+    return;
+  }
+  if (!state.payload) return;
+  const {summary, filters, sync} = state.payload;
+  const unavailable = sync.status === "unavailable";
+  const empty = summary.evidence === 0;
+  node.dataset.status = unavailable ? "unavailable" : empty ? "empty" : "ready";
+  const caption = state.view === "manual" ? "Manual filters" : "Interpreted filters";
+  const note = unavailable ? " · Awaiting a successful source read" : empty ? " · No matches" : "";
+  node.replaceChildren(make("strong", caption), document.createTextNode(" · " + filterSummary(filters) + note));
+}
+
+function openDetail(record, button) {
+  state.lastFocus = button;
+  const demo = state.payload?.sync?.mode === "demo";
+  byId("detail-kicker").textContent = demo ? "DEMO EVIDENCE RECORD" : "EVIDENCE RECORD";
+  byId("detail-title").textContent = record.company;
+  byId("detail-note").textContent = demo
+    ? "This fictional observation demonstrates the workflow. It is not evidence about a real employer."
+    : "This source observation is a research signal. Verify it before relying on it.";
+  const properties = [
+    ["City", record.city], ["Sector", record.sector], ["Hiring signal", record.role], ["Observed", dateLabel(record.observedOn) || "Date unavailable"], ["Source", record.sourceName]
+  ];
+  byId("detail-fields").replaceChildren(...properties.map(([name, value]) => {
+    const group = make("div");
+    group.append(make("dt", name), make("dd", value || "—"));
+    return group;
+  }));
+  byId("detail-excerpt").textContent = record.excerpt || "No source excerpt is supplied.";
+  const link = byId("detail-source");
+  const url = sourceURL(record.sourceUrl);
+  setLink(link, url);
+  link.hidden = !url;
+  byId("record-dialog").showModal();
+  byId("close-detail").focus();
+}
+
+function renderEvidence(records, mode) {
+  // Polls with unchanged records keep table focus and scroll position stable.
+  const signature = JSON.stringify([mode, records]);
+  const body = byId("records");
+  if (body.dataset.signature === signature) return;
+  body.dataset.signature = signature;
+  body.replaceChildren(...records.map((record) => {
+    const row = make("tr");
+    row.dataset.recordId = record.id;
+    const company = make("td");
+    const companyButton = make("button", record.company, "company-button");
+    companyButton.type = "button";
+    companyButton.setAttribute("aria-label", "Inspect evidence for " + record.company);
+    companyButton.addEventListener("click", () => openDetail(record, companyButton));
+    company.append(companyButton, make("span", record.city + " · " + record.sector, "evidence-sub"));
+    const role = make("td");
+    role.append(make("span", record.role, "role-label"));
+    const when = make("td");
+    const label = dateLabel(record.observedOn);
+    const time = make(label ? "time" : "span", label || "Undated", "date-label" + (label ? "" : " undated"));
+    if (label) time.dateTime = record.observedOn;
+    when.append(time);
+    const source = make("td");
+    const url = sourceURL(record.sourceUrl);
+    if (url) {
+      const anchor = make("a", mode === "demo" ? "Demo evidence" : (record.sourceName || "View evidence"), "source-link");
+      anchor.title = record.sourceName || "Supporting source";
+      anchor.setAttribute("aria-label", "Open supporting source for " + record.company + " in a new tab");
+      setLink(anchor, url);
+      anchor.append(linkIcon());
+      source.append(anchor);
+    } else {
+      source.append(make("span", "Source unavailable", "unavailable-link"));
+    }
+    row.append(company, role, when, source);
+    return row;
+  }));
+}
+
+function renderChart(series, scope) {
+  byId("series-scope").textContent = scope ? String(scope) : "";
+  const plot = byId("series");
+  const peak = Math.max(1, ...series.map(({count}) => count));
+  plot.setAttribute("aria-label", series.length
+    ? "Dated evidence over time. " + series.map(({label, count}) => label + ": " + count).join(". ")
+    : "No dated evidence to chart");
+  plot.replaceChildren(...series.map(({label, count}) => {
+    const item = make("div", "", "bar-item");
+    item.title = label + " · " + count + (count === 1 ? " dated record" : " dated records");
+    const track = make("div", "", "bar-track");
+    const fill = make("div", "", "bar-fill");
+    fill.style.setProperty("--bar-percent", (32 * count / peak) + "px");
+    fill.dataset.empty = String(count === 0);
+    track.append(fill, make("span", count, "bar-count"));
+    item.append(track, make("span", label, "bar-label"));
+    return item;
+  }));
+  plot.hidden = series.length === 0;
+  byId("chart-note").textContent = series.length ? "Counts by observation date for the selected filters." : "No dated evidence to chart.";
+}
+
+function renderSync(sync, offline = false) {
+  const {mode, source, latestRecordAt, lastSuccessAt, pollSeconds, status, ageSeconds, error, revision} = sync || {};
+  const modeNode = byId("mode-badge");
+  modeNode.dataset.mode = mode || "";
+  byId("mode-label").textContent = mode === "demo" ? "Demo data" : mode === "connected" ? "Connected source" : "No source";
+  byId("footer-note").textContent = mode === "demo"
+    ? "Fictional companies and evidence. No live hiring claims."
+    : "Source observations are signals, not proof of open positions.";
+  const healthNode = byId("sync-status");
+  const actualStatus = offline ? "offline" : status || "unavailable";
+  healthNode.dataset.status = actualStatus;
+  healthNode.dataset.revision = revision ?? "";
+  const healthLabels = {ok: "Up to date", stale: "Stale", unavailable: "Unavailable", offline: "Offline"};
+  byId("sync-label").textContent = healthLabels[actualStatus] || "Unknown";
+  byId("data-source").textContent = source || "—";
+  byId("latest-record").textContent = dateLabel(latestRecordAt) || "—";
+  byId("latest-record").title = latestRecordAt || "";
+  byId("last-sync").textContent = syncLabel(lastSuccessAt) || "—";
+  byId("last-sync").title = lastSuccessAt || "";
+  byId("poll-interval").textContent = pollSeconds ? "Snapshot check every " + pollSeconds + " seconds" : "No live feed · Bundled file";
+  const detail = byId("stale-detail");
+  detail.hidden = actualStatus === "ok";
+  const seconds = offline && lastSuccessAt ? (Date.now() - new Date(lastSuccessAt).getTime()) / 1000 : ageSeconds;
+  if (actualStatus === "offline") detail.textContent = lastSuccessAt
+    ? "Connection lost. Keeping the last successful results (" + ageLabel(seconds) + ")."
+    : "The dashboard cannot connect to the source service.";
+  else if (actualStatus === "stale") detail.textContent = "Refresh failed. Keeping the last successful results (" + ageLabel(seconds) + ")." + (error ? " " + error : "");
+  else if (actualStatus === "unavailable") detail.textContent = error || "No successful sync yet.";
+}
+
+function renderDashboard(payload) {
+  state.payload = payload;
+  const {options, filters, summary, records, series, sync} = payload;
+  updateControls(options, filters);
+  renderInterpretation();
+  renderSync(sync);
+  byId("count-accounts").textContent = summary.accounts;
+  byId("count-evidence").textContent = summary.evidence;
+  byId("count-undated").textContent = summary.missingDates;
+  byId("undated-note").textContent = filters.days ? "Excluded from date filters" : "Shown without a date";
+  byId("table-count").textContent = records.length + (records.length === 1 ? " record" : " records");
+  const isEmpty = records.length === 0;
+  byId("records-wrap").hidden = isEmpty;
+  byId("empty-state").hidden = !isEmpty;
+  byId("table-footer").hidden = isEmpty;
+  if (isEmpty) {
+    byId("empty-title").textContent = sync.status === "unavailable" ? "Source not available yet" : "No evidence matches these filters";
+    byId("empty-copy").textContent = sync.status === "unavailable" ? "Results will appear after the first successful sync." : "No source records met these filters. Try a wider date range or remove one filter.";
+  }
+  renderEvidence(records, sync.mode);
+  renderChart(series, summary.seriesScope);
+}
+
+async function readResponse(url, options = {}) {
+  return window.GCC_PORTABLE.readResponse(url, options);
+}
+
+function showError(msg = "") {
+  byId("request-alert").hidden = !msg;
+  byId("request-alert").textContent = msg;
+}
+
+function schedulePoll() {
+  window.clearTimeout(state.timer);
+  if (state.payload?.sync?.pollSeconds === 0) return;
+  const seconds = Number(state.payload?.sync?.pollSeconds) || 4;
+  state.timer = window.setTimeout(() => {
+    if (state.busy) schedulePoll();
+    else fetchState("poll");
+  }, Math.max(1, seconds) * 1000);
+}
+
+async function fetchState(kind) {
+  const isPoll = kind === "poll";
+  const version = isPoll ? state.version : ++state.version;
+  if (!isPoll) {
+    state.busy = true;
+    byId("ask-submit").disabled = false;
+    byId("ask-form").removeAttribute("aria-busy");
+    byId("refresh-data").disabled = kind === "refresh";
+    showError();
+  }
+  const params = new URLSearchParams(getControlFilters());
+  if (kind === "refresh") params.set("refresh", "1");
+  try {
+    const payload = await readResponse("/api/state?" + params.toString());
+    if (version !== state.version) return;
+    if (kind === "filters") {
+      state.view = "manual";
+      state.clarification = null;
+    }
+    if (!state.payload && !state.clarification && kind !== "filters") state.view = "manual";
+    renderDashboard(payload);
+  } catch (error) {
+    if (version !== state.version) return;
+    renderSync(state.payload?.sync, true);
+    if (!isPoll) {
+      if (state.payload) updateControls(state.payload.options, state.payload.filters);
+      showError("Could not load that view. Last successful results are still shown if available.");
+    } else if (!state.payload && !state.clarification) {
+      byId("interpretation").textContent = "Could not connect. Retrying automatically.";
+    }
+  } finally {
+    if (version === state.version) {
+      state.busy = false;
+      byId("refresh-data").disabled = false;
+      schedulePoll();
+    }
+  }
+}
+
+async function ask() {
+  const question = byId("question").value.trim();
+  byId("question").setCustomValidity(question ? "" : "Enter a question about India GCC hiring.");
+  if (!question) {
+    byId("question").reportValidity();
+    schedulePoll();
+    return;
+  }
+  const version = ++state.version;
+  state.busy = true;
+  byId("ask-submit").disabled = true;
+  byId("refresh-data").disabled = false;
+  byId("ask-form").setAttribute("aria-busy", "true");
+  showError();
+  byId("interpretation").dataset.status = "loading";
+  byId("interpretation").textContent = "Interpreting your question…";
+  try {
+    const payload = await readResponse("/api/ask", {
+      method: "POST",
+      headers: {"Content-Type": "application/json"},
+      body: JSON.stringify({question})
+    });
+    if (version !== state.version) return;
+    const {interpretation} = payload;
+    if (interpretation?.status === "clarify") {
+      state.clarification = interpretation.message || "Include a specific city, sector, role or date range.";
+      if (!state.payload) renderDashboard(payload);
+      else renderInterpretation();
+    } else {
+      state.clarification = null;
+      state.view = "agent";
+      renderDashboard(payload);
+    }
+  } catch (error) {
+    if (version !== state.version) return;
+    if (state.payload) renderInterpretation();
+    else byId("interpretation").textContent = "The example could not run. You can ask again or choose filters.";
+    showError(error.message || "Could not answer the question.");
+    if (!state.payload) renderSync(null, true);
+  } finally {
+    if (version === state.version) {
+      state.busy = false;
+      byId("ask-submit").disabled = false;
+      byId("ask-form").removeAttribute("aria-busy");
+      schedulePoll();
+    }
+  }
+}
+
+byId("ask-form").addEventListener("submit", (event) => {
+  event.preventDefault();
+  ask();
+});
+byId("question").addEventListener("input", () => byId("question").setCustomValidity(""));
+byId("use-example").addEventListener("click", () => {
+  byId("question").value = exampleQuestion;
+  ask();
+});
+for (const key of controls) byId(key).addEventListener("change", () => fetchState("filters"));
+byId("clear-filters").addEventListener("click", () => {
+  for (const key of controls) byId(key).value = "";
+  fetchState("filters");
+});
+byId("refresh-data").addEventListener("click", () => fetchState("refresh"));
+byId("close-detail").addEventListener("click", () => byId("record-dialog").close());
+byId("record-dialog").addEventListener("close", () => {
+  if (state.lastFocus?.isConnected) state.lastFocus.focus();
+});
+byId("question").value = exampleQuestion;
+ask();
+
+}
+</script>
+</body>
+</html>

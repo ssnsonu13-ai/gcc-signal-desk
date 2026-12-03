@@ -1,0 +1,24 @@
+{
+  "mode": "demo",
+  "baseline": {
+    "accounts": 3,
+    "evidence": 4,
+    "undated": 1
+  },
+  "updated": {
+    "accounts": 4,
+    "evidence": 5,
+    "undated": 1
+  },
+  "evidenceHref": "/evidence/demo-01",
+  "noMatchEvidence": 0,
+  "clarificationShown": true,
+  "filterChangedSameView": true,
+  "asOf": "2026-12-03",
+  "pollSeconds": 5,
+  "automaticUpdateSeconds": 5.34,
+  "failedRefreshShownSeconds": 4.81,
+  "snapshotRetained": true,
+  "recoveredWithoutReload": true,
+  "browserVersion": "156.0.8078.79"
+}
