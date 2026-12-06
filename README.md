@@ -1,4 +1,4 @@
-# GCC Signal Desk · Independent demo
+# GCC Signal Desk- Demo
 
 GCC Signal Desk turns a sales research question about Indian Global Capability Centres into a shortlist with dated evidence. It is an independent prototype, not a GCC Explorer integration. The included companies, hiring signals and source cards are fictional. Do not use them for outreach or market conclusions.
 
